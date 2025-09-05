@@ -1,0 +1,27 @@
+[gd_scene load_steps=4 format=3 uid="uid://bb644rfvosut1"]
+
+[ext_resource type="Script" uid="uid://drkyenjqmsdrh" path="res://scenes/Bullet.gd" id="1_p1sfj"]
+[ext_resource type="Texture2D" uid="uid://cp3qiud04pq0a" path="res://assets/BulletSprites/AppaProjectile.png" id="2_4utqk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_51h0o"]
+radius = 7.0
+
+[node name="Bullet" type="CharacterBody2D"]
+collision_mask = 2
+script = ExtResource("1_p1sfj")
+
+[node name="AppaProjectile" type="Sprite2D" parent="."]
+position = Vector2(0, 3)
+scale = Vector2(0.064056, 0.064056)
+texture = ExtResource("2_4utqk")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+shape = SubResource("CircleShape2D_51h0o")
+
+[node name="LifeTimer" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+autostart = true
+
+[connection signal="timeout" from="LifeTimer" to="." method="_on_life_timer_timeout"]

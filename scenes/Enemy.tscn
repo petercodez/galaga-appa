@@ -1,0 +1,25 @@
+[gd_scene load_steps=6 format=3 uid="uid://ddvs800xg76rk"]
+
+[ext_resource type="Script" uid="uid://c1hq8ccm40ait" path="res://scenes/Enemy.gd" id="1_55jtl"]
+[ext_resource type="Texture2D" uid="uid://dtn5bk0hk364d" path="res://assets/EnemySprites/ozai.png" id="2_mpr68"]
+[ext_resource type="PackedScene" uid="uid://ds14fe36oii6j" path="res://scenes/Weapon.tscn" id="3_ft8do"]
+[ext_resource type="PackedScene" uid="uid://cf47w0x1rpt05" path="res://scenes/EnemyBullet.tscn" id="4_5wwv6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_ft8do"]
+radius = 24.3311
+
+[node name="Enemy" type="CharacterBody2D"]
+collision_layer = 2
+script = ExtResource("1_55jtl")
+
+[node name="Ozai" type="Sprite2D" parent="."]
+scale = Vector2(0.105236, 0.121094)
+texture = ExtResource("2_mpr68")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_ft8do")
+
+[node name="Weapon" parent="." instance=ExtResource("3_ft8do")]
+reload_time = 1.5
+bullet = ExtResource("4_5wwv6")
+enemy_weapon = true

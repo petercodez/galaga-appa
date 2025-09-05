@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://ds14fe36oii6j"]
+
+[ext_resource type="Script" uid="uid://c6kfma5diq4f7" path="res://scenes/Weapon.gd" id="1_wkycj"]
+[ext_resource type="PackedScene" uid="uid://bb644rfvosut1" path="res://scenes/Bullet.tscn" id="2_pkyns"]
+
+[node name="Weapon" type="Node2D"]
+script = ExtResource("1_wkycj")
+bullet = ExtResource("2_pkyns")
+
+[node name="ReloadTimer" type="Timer" parent="."]
+wait_time = 0.2
+one_shot = true
+
+[connection signal="timeout" from="ReloadTimer" to="." method="_on_reload_timer_timeout"]

@@ -1,0 +1,112 @@
+[gd_scene load_steps=14 format=3 uid="uid://dvtldh1qu0bo3"]
+
+[ext_resource type="Texture2D" uid="uid://67yfw77n33qb" path="res://assets/CloudSprites/5.png" id="1_5hauk"]
+[ext_resource type="Texture2D" uid="uid://dm0gepcwv37hn" path="res://assets/CloudSprites/1.png" id="1_lajc7"]
+[ext_resource type="Script" uid="uid://bofcy84tw6gev" path="res://scenes/Map.gd" id="1_tm3qm"]
+[ext_resource type="PackedScene" uid="uid://ddvs800xg76rk" path="res://scenes/Enemy.tscn" id="3_xkm8s"]
+
+[sub_resource type="Curve" id="Curve_xkm8s"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 3.0, 0, 1, Vector2(1, 3), 3.0, 0.0, 1, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_tm3qm"]
+curve = SubResource("Curve_xkm8s")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_lajc7"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(300, 0, 0)
+emission_shape = 3
+emission_box_extents = Vector3(300, 1, 1)
+direction = Vector3(0, 1, 0)
+spread = 35.0
+initial_velocity_min = 25.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 0, 0)
+scale_min = 0.5
+scale_over_velocity_min = 0.5
+scale_over_velocity_max = 50.0
+scale_over_velocity_curve = SubResource("CurveTexture_tm3qm")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xkm8s"]
+size = Vector2(600, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tm3qm"]
+size = Vector2(102, 1158)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yyirk"]
+size = Vector2(102, 1158)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_41ykk"]
+size = Vector2(1039, 125)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_inly4"]
+size = Vector2(650, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7ctrk"]
+size = Vector2(20, 850)
+
+[node name="Map" type="Node2D"]
+script = ExtResource("1_tm3qm")
+enemy_to_spawn = ExtResource("3_xkm8s")
+
+[node name="1" type="Sprite2D" parent="."]
+position = Vector2(300, 400)
+scale = Vector2(1.04514, 2.46605)
+texture = ExtResource("1_lajc7")
+
+[node name="GPUParticles2D" type="GPUParticles2D" parent="."]
+amount = 4
+texture = ExtResource("1_5hauk")
+lifetime = 40.0
+preprocess = 40.0
+visibility_rect = Rect2(0, 0, 600, 800)
+process_material = SubResource("ParticleProcessMaterial_lajc7")
+
+[node name="SpawnArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SpawnArea"]
+position = Vector2(300, -50)
+shape = SubResource("RectangleShape2D_xkm8s")
+
+[node name="SpawnTimer" type="Timer" parent="."]
+autostart = true
+
+[node name="RemoveArea" type="Area2D" parent="."]
+collision_layer = 4
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RemoveArea"]
+position = Vector2(-182, 433)
+shape = SubResource("RectangleShape2D_tm3qm")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="RemoveArea"]
+position = Vector2(753, 447)
+shape = SubResource("RectangleShape2D_yyirk")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="RemoveArea"]
+position = Vector2(285.5, 1038.5)
+shape = SubResource("RectangleShape2D_41ykk")
+
+[node name="BorderFence" type="StaticBody2D" parent="."]
+collision_layer = 4
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BorderFence"]
+position = Vector2(300, -10)
+shape = SubResource("RectangleShape2D_inly4")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="BorderFence"]
+position = Vector2(300, 810)
+shape = SubResource("RectangleShape2D_inly4")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="BorderFence"]
+position = Vector2(-10, 400)
+shape = SubResource("RectangleShape2D_7ctrk")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="BorderFence"]
+position = Vector2(610, 400)
+shape = SubResource("RectangleShape2D_7ctrk")
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
+[connection signal="body_entered" from="RemoveArea" to="." method="_on_remove_area_body_entered"]

@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://b57gvwsu34pu7"]
+
+[ext_resource type="Texture2D" uid="uid://dods6to2n04de" path="res://assets/AppaSprite/appa.png" id="1_p0vlq"]
+[ext_resource type="Script" uid="uid://bcbdb2yry6m34" path="res://scenes/player.gd" id="1_v6fml"]
+[ext_resource type="PackedScene" uid="uid://ds14fe36oii6j" path="res://scenes/Weapon.tscn" id="3_3li8b"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_3li8b"]
+radius = 35.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 6
+script = ExtResource("1_v6fml")
+
+[node name="Appa" type="Sprite2D" parent="."]
+rotation = -3.14159
+scale = Vector2(0.206, 0.216)
+texture = ExtResource("1_p0vlq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -7)
+shape = SubResource("CircleShape2D_3li8b")
+
+[node name="Weapon" parent="." instance=ExtResource("3_3li8b")]

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://keseth2cxw7v"]
+
+[ext_resource type="PackedScene" uid="uid://b57gvwsu34pu7" path="res://scenes/Player.tscn" id="1_echbf"]
+[ext_resource type="PackedScene" uid="uid://dvtldh1qu0bo3" path="res://scenes/Map.tscn" id="1_ibiss"]
+
+[node name="MainScene" type="Node2D"]
+
+[node name="Map" parent="." instance=ExtResource("1_ibiss")]
+
+[node name="Player" parent="." instance=ExtResource("1_echbf")]
+position = Vector2(298, 697)

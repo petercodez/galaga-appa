@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://cquwboughytll"]
+
+[ext_resource type="AudioStream" uid="uid://bm6bh3vskagwo" path="res://assets/Soundtracks/Windows96_Near_Death_Experience.mp3" id="1_u4loq"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer"]
+stream = ExtResource("1_u4loq")
+autoplay = true
